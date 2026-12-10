@@ -1,0 +1,36 @@
+ETH structures conducting in all three axes: 965685 of 965685
+start latents: 964450 (exactly reconstructed 964450 of 965685)
+target_inside: kappa_33/rho = 0.240, E_3/kappa_33 = 0.324
+target_edge: kappa_33/rho = 0.379, E_3/kappa_33 = 0.818
+target_beyond_data: kappa_33/rho = 0.568, E_3/kappa_33 = 0.950
+target_beyond_bound: kappa_33/rho = 0.240, E_3/kappa_33 = 1.300
+
+=== objective target_edge: ETH dataset max -0.001  top 1% -0.164  median -2.295  | standard lattices SC -0.022  BCC -10.280  octet -0.986  diamond -4.211
+random            best -0.005 ± 0.004 | top-20 median -0.039 | valid 0.99 | unique top-20 20 | > dataset max 0.0 | surrogate overestimate (median) -0.034 | tensor-bound ratio max 1.0000 | 86s
+                  invalid proposals: disconnected 0.9%, not_3d_spanning 0.1% | interpenetrating designs in top-20: 0.0
+                  hit within 5% in both: 3/10 seeds | best design kappa_33/rho 0.372 (target 0.379), E_3/kappa_33 0.835 (target 0.818) | max E_3/kappa_33 seen 1.0000
+cmaes             best -0.000 ± 0.000 | top-20 median -0.000 | valid 0.92 | unique top-20 20 | > dataset max 19.3 | surrogate overestimate (median) -37600.734 | tensor-bound ratio max 1.0000 | 154s
+                  invalid proposals: disconnected 8.2%, not_3d_spanning 0.0% | interpenetrating designs in top-20: 0.0
+                  hit within 5% in both: 10/10 seeds | best design kappa_33/rho 0.379 (target 0.379), E_3/kappa_33 0.815 (target 0.818) | max E_3/kappa_33 seen 1.0000
+policy_exact      best -0.000 ± 0.000 | top-20 median -0.001 | valid 0.96 | unique top-20 20 | > dataset max 9.7 | surrogate overestimate (median) -0.044 | tensor-bound ratio max 1.0000 | 233s
+                  invalid proposals: disconnected 3.7%, not_3d_spanning 0.1% | interpenetrating designs in top-20: 0.0
+                  hit within 5% in both: 10/10 seeds | best design kappa_33/rho 0.380 (target 0.379), E_3/kappa_33 0.816 (target 0.818) | max E_3/kappa_33 seen 1.0000
+policy_surrogate  best -0.001 ± 0.000 | top-20 median -0.005 | valid 0.91 | unique top-20 20 | > dataset max 1.4 | surrogate overestimate (median) -0.004 | tensor-bound ratio max 1.0000 | 318s
+                  invalid proposals: disconnected 8.4%, not_3d_spanning 0.2% | interpenetrating designs in top-20: 0.0
+                  hit within 5% in both: 10/10 seeds | best design kappa_33/rho 0.378 (target 0.379), E_3/kappa_33 0.822 (target 0.818) | max E_3/kappa_33 seen 1.0000
+Traceback (most recent call last):
+  File "/work/rchevva/trussthermo/scripts/steer.py", line 183, in <module>
+    main()
+  File "/work/rchevva/trussthermo/scripts/steer.py", line 115, in main
+    tr = steer.run_gradient(ev, obj, Z_ok, sd, a.budget, a.batch, rng, sur)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/rchevva/trussthermo/scripts/../trussthermo/steer.py", line 282, in run_gradient
+    loss.backward()
+  File "/work/rchevva/envs/trussml/lib/python3.11/site-packages/torch/_tensor.py", line 521, in backward
+    torch.autograd.backward(
+  File "/work/rchevva/envs/trussml/lib/python3.11/site-packages/torch/autograd/__init__.py", line 289, in backward
+    _engine_run_backward(
+  File "/work/rchevva/envs/trussml/lib/python3.11/site-packages/torch/autograd/graph.py", line 769, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UserWarning: CUDA initialization: The NVIDIA driver on your system is too old (found version 10010). Please update your GPU driver by downloading and installing a new version from the URL: http://www.nvidia.com/Download/index.aspx Alternatively, go to: https://pytorch.org to install a PyTorch version that has been compiled with your version of the CUDA driver. (Triggered internally at ../c10/cuda/CUDAFunctions.cpp:108.)

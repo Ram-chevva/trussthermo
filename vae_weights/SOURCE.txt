@@ -1,0 +1,2 @@
+Pretrained weights of Zheng, Karapiperis, Kumar & Kochmann (2023), MIT licence,
+from github.com/li-zhengz/UnifyingTrussDesignSpace: best_model.pt from commit 63b6b52 (empty at HEAD), best_c_model.pt from HEAD.

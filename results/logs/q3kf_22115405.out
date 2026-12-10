@@ -1,0 +1,66 @@
+ETH structures conducting in all three axes: 965685 of 965685
+start latents: 964450 (exactly reconstructed 964450 of 965685)
+
+=== objective cross_kfloor: ETH dataset max 2.639  top 1% 1.002  median -0.020  | standard lattices SC 0.000  BCC 0.000  octet -0.000  diamond 0.000
+random            best 2.059 ± 0.186 | top-20 median 1.573 | valid 0.99 | unique top-20 20 | > dataset max 0.0 | surrogate overestimate (median) -0.585 | tensor-bound ratio max 0.9162 | 55s
+                  invalid proposals: disconnected 0.9%, not_3d_spanning 0.1% | interpenetrating designs in top-20: 0.0
+                  best design: decoupling 8.0x (max 11.8x), kappa_x/k_s 0.0286 (floor 0.025) | top-20 meeting the floor 99%
+cmaes             best 3.538 ± 0.292 | top-20 median 3.272 | valid 0.91 | unique top-20 20 | > dataset max 18.2 | surrogate overestimate (median) +23.668 | tensor-bound ratio max 1.0000 | 105s
+                  invalid proposals: disconnected 9.1%, not_3d_spanning 0.1% | interpenetrating designs in top-20: 0.0
+                  best design: decoupling 35.7x (max 48.4x), kappa_x/k_s 0.0275 (floor 0.025) | top-20 meeting the floor 99%
+policy_exact      best 1.880 ± 0.303 | top-20 median 1.367 | valid 0.93 | unique top-20 20 | > dataset max 0.0 | surrogate overestimate (median) -1.077 | tensor-bound ratio max 1.0000 | 161s
+                  invalid proposals: disconnected 6.9%, not_3d_spanning 0.3% | interpenetrating designs in top-20: 0.0
+                  best design: decoupling 6.9x (max 12.7x), kappa_x/k_s 0.0307 (floor 0.025) | top-20 meeting the floor 97%
+policy_surrogate  best 2.309 ± 0.277 | top-20 median 1.962 | valid 0.85 | unique top-20 20 | > dataset max 0.1 | surrogate overestimate (median) -0.238 | tensor-bound ratio max 1.0000 | 218s
+                  invalid proposals: disconnected 13.5%, not_3d_spanning 1.3% | interpenetrating designs in top-20: 0.0
+                  best design: decoupling 10.4x (max 17.8x), kappa_x/k_s 0.0293 (floor 0.025) | top-20 meeting the floor 99%
+ppo_exact         best 2.739 ± 0.416 | top-20 median 2.527 | valid 0.97 | unique top-20 20 | > dataset max 7.0 | surrogate overestimate (median) -1.822 | tensor-bound ratio max 1.0000 | 278s
+                  invalid proposals: disconnected 2.8%, not_3d_spanning 0.1% | interpenetrating designs in top-20: 0.0
+                  best design: decoupling 16.7x (max 33.1x), kappa_x/k_s 0.0340 (floor 0.025) | top-20 meeting the floor 100%
+ppo_surrogate     best 2.265 ± 0.315 | top-20 median 1.914 | valid 0.91 | unique top-20 20 | > dataset max 0.3 | surrogate overestimate (median) +0.378 | tensor-bound ratio max 0.9550 | 338s
+                  invalid proposals: disconnected 7.6%, not_3d_spanning 1.1% | interpenetrating designs in top-20: 0.0
+                  best design: decoupling 10.1x (max 16.8x), kappa_x/k_s 0.0305 (floor 0.025) | top-20 meeting the floor 98%
+gradient          best 2.751 ± 0.062 | top-20 median 2.527 | valid 0.86 | unique top-20 20 | > dataset max 3.5 | surrogate overestimate (median) +2.028 | tensor-bound ratio max 0.8597 | 615s
+                  invalid proposals: disconnected 12.8%, not_3d_spanning 1.4% | interpenetrating designs in top-20: 0.0
+                  best design: decoupling 15.7x (max 17.7x), kappa_x/k_s 0.0282 (floor 0.025) | top-20 meeting the floor 98%
+
+saved -> /work/rchevva/truss_runs/steer_v3_kfloor
+
+cross_kfloor: top 20 unique designs, exact reward [3.88  3.856 3.845 3.8   3.795 3.793 3.792 3.791 3.75  3.73  3.69  3.666
+ 3.666 3.655 3.649 3.646 3.641 3.64  3.639 3.635]
+  by method: {'cmaes': 20}
+  #1 (cmaes): 64 struts, 30 nodes, length-weighted orientation diag [0.288 0.253 0.46 ], fraction of length along yz diagonals 0.00
+  #2 (cmaes): 66 struts, 33 nodes, length-weighted orientation diag [0.307 0.299 0.394], fraction of length along yz diagonals 0.02
+  #3 (cmaes): 58 struts, 27 nodes, length-weighted orientation diag [0.246 0.271 0.483], fraction of length along yz diagonals 0.00
+  #4 (cmaes): 58 struts, 29 nodes, length-weighted orientation diag [0.307 0.259 0.434], fraction of length along yz diagonals 0.03
+  #5 (cmaes): 80 struts, 35 nodes, length-weighted orientation diag [0.287 0.259 0.454], fraction of length along yz diagonals 0.00
+
+saved 20 designs -> /work/rchevva/truss_runs/steer_v3_kfloor/designs_kfloor.npz
+24 voxel solves at n=128, workers 21
+
+design                              shear eff. strut -> voxel  cross decoupling strut -> voxel  bound strut / voxel
+std:SC                                  0.042 ->   0.063             1.00 ->     1.00      1.0000 /  1.1110
+std:BCC                                 0.675 ->   0.656             1.00 ->     1.00      1.0000 /  1.1094
+std:octet                               0.508 ->   0.524             1.00 ->     1.00      1.0000 /  1.1235
+std:diamond                             0.214 ->   0.309             1.00 ->     1.00      1.0000 /  1.1060
+cross_kfloor#0:cmaes                    0.011 ->   0.017            48.41 ->    27.13      0.9014 /  0.9747
+cross_kfloor#1:cmaes                    0.007 ->   0.012            47.27 ->     3.70      1.0000 /  0.8777
+cross_kfloor#2:cmaes                    0.013 ->   0.021            46.75 ->    20.28      1.0000 /  0.9451
+cross_kfloor#3:cmaes                    0.014 ->   0.028            44.72 ->    11.50      0.9011 /  0.8783
+cross_kfloor#4:cmaes                    0.008 ->   0.021            44.46 ->    18.29      0.9999 /  0.9551
+cross_kfloor#5:cmaes                    0.009 ->   0.016            44.41 ->    22.06      1.0000 /  0.9712
+cross_kfloor#6:cmaes                    0.003 ->   0.008            44.33 ->    25.43      1.0000 /  1.0116
+cross_kfloor#7:cmaes                    0.005 ->   0.012            44.29 ->    16.69      1.0000 /  0.9471
+cross_kfloor#8:cmaes                    0.005 ->   0.008            42.50 ->    20.75      1.0000 /  0.9622
+cross_kfloor#9:cmaes                    0.007 ->   0.013            41.66 ->    20.02      1.0000 /  0.9698
+cross_kfloor#10:cmaes                   0.004 ->   0.006            40.03 ->     2.74      1.0000 /  0.9453
+cross_kfloor#11:cmaes                   0.005 ->   0.007            39.09 ->    13.94      1.0000 /  0.9764
+cross_kfloor#12:cmaes                   0.006 ->   0.010            39.08 ->    11.24      1.0000 /  0.9269
+cross_kfloor#13:cmaes                   0.009 ->   0.013            38.68 ->     3.74      1.0000 /  0.9693
+cross_kfloor#14:cmaes                   0.003 ->   0.012            38.42 ->    21.30      1.0000 /  0.9661
+cross_kfloor#15:cmaes                   0.008 ->   0.011            38.33 ->    18.65      0.9486 /  0.9366
+cross_kfloor#16:cmaes                   0.009 ->   0.014            38.12 ->    17.64      1.0000 /  0.9688
+cross_kfloor#17:cmaes                   0.009 ->   0.021            38.10 ->    14.68      1.0000 /  0.9010
+cross_kfloor#18:cmaes                   0.005 ->   0.013            38.04 ->    13.33      1.0000 /  0.9487
+cross_kfloor#19:cmaes                   0.008 ->   0.023            37.88 ->    12.06      1.0000 /  0.9310
+saved -> /work/rchevva/truss_runs/steer_v3_kfloor/voxel_kfloor.npz

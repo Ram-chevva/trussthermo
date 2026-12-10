@@ -1,0 +1,37 @@
+structures 60 x densities [0.05, 0.15, 0.3] = 180 solves, workers 21
+  10/180 done  1318s
+  20/180 done  1968s
+  30/180 done  2616s
+  40/180 done  3379s
+  50/180 done  4054s
+  60/180 done  4321s
+  70/180 done  4686s
+  80/180 done  5024s
+  90/180 done  5297s
+  100/180 done  5704s
+  110/180 done  5974s
+  120/180 done  6131s
+  130/180 done  6304s
+  140/180 done  6487s
+  150/180 done  6630s
+  160/180 done  6813s
+  170/180 done  6996s
+  180/180 done  7119s
+saved 180 rows -> /work/rchevva/truss_runs/voxel_check.npz
+
+ratios voxel / strut model (same strut radius), percentiles 5/50/95
+rho=0.05: structures 60  voxels/diameter ~8.7  solid fraction voxel/nominal [0.848 0.897 0.952]
+   kappa_ii [0.975 1.049 1.179]   E_i [0.977 1.083 1.367]   shear C44-66 [1.027 1.204 1.645]
+   bound tr(kappa)/k >= C_iijj/E (sharp network): violations 1/60   min tr(kappa)/C_iijj 0.9780
+   GT continuum form (factor 1/(1-nu)): violations 0/60
+   decoupling E/kappa: Spearman voxel vs strut models 0.993   max solver residual 1.0e-09   median time 1339s
+rho=0.15: structures 60  voxels/diameter ~10.1  solid fraction voxel/nominal [0.784 0.832 0.87 ]
+   kappa_ii [1.01  1.11  1.329]   E_i [1.044 1.185 2.098]   shear C44-66 [1.103 1.49  2.19 ]
+   bound tr(kappa)/k >= C_iijj/E (sharp network): violations 3/60   min tr(kappa)/C_iijj 0.9372
+   GT continuum form (factor 1/(1-nu)): violations 0/60
+   decoupling E/kappa: Spearman voxel vs strut models 0.990   max solver residual 1.0e-09   median time 631s
+rho=0.3: structures 60  voxels/diameter ~10.7  solid fraction voxel/nominal [0.707 0.767 0.808]
+   kappa_ii [1.034 1.176 1.581]   E_i [1.101 1.339 2.506]   shear C44-66 [1.192 1.809 3.288]
+   bound tr(kappa)/k >= C_iijj/E (sharp network): violations 14/60   min tr(kappa)/C_iijj 0.8755
+   GT continuum form (factor 1/(1-nu)): violations 0/60
+   decoupling E/kappa: Spearman voxel vs strut models 0.981   max solver residual 1.0e-09   median time 348s

@@ -1,0 +1,14 @@
+ETH structures conducting in all three axes: 965685 of 965685
+start latents: 964450 (exactly reconstructed 964450 of 965685)
+target_inside: kappa_33/rho = 0.240, E_3/kappa_33 = 0.324
+target_edge: kappa_33/rho = 0.379, E_3/kappa_33 = 0.818
+target_beyond_data: kappa_33/rho = 0.568, E_3/kappa_33 = 0.950
+target_beyond_bound: kappa_33/rho = 0.240, E_3/kappa_33 = 1.300
+
+=== objective shear_efficiency: ETH dataset max -0.101  top 1% -0.639  median -1.621  | standard lattices SC -3.173  BCC -0.393  octet -0.677  diamond -1.541
+ppo_exact         best -0.003 ± 0.005 | top-20 median -0.039 | valid 0.98 | unique top-20 20 | > dataset max 17.2 | surrogate overestimate (median) -0.197 | tensor-bound ratio max 1.0000 | 51s
+                  invalid proposals: disconnected 2.2%, not_3d_spanning 0.1% | interpenetrating designs in top-20: 0.0
+ppo_surrogate     best -0.000 ± 0.000 | top-20 median -0.003 | valid 0.98 | unique top-20 20 | > dataset max 20.0 | surrogate overestimate (median) +0.041 | tensor-bound ratio max 1.0000 | 103s
+                  invalid proposals: disconnected 2.3%, not_3d_spanning 0.1% | interpenetrating designs in top-20: 0.0
+
+saved -> /work/rchevva/truss_runs/steer_v3_ppo/shear_efficiency

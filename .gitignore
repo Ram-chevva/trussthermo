@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+data/
+runs/
+/logs/
+figures/
+vtk/
+/*.out
+/*.log
+*.tar.gz
+.DS_Store

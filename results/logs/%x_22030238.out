@@ -1,0 +1,28 @@
+structures 60 x densities [0.05, 0.15, 0.3] = 180 solves, workers 28
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/work/rchevva/envs/truss/lib/python3.11/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/work/rchevva/trussthermo/scripts/voxel_check.py", line 57, in _job
+    o = voxel.homogenize(t, r, n, nu=NU)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/rchevva/trussthermo/scripts/../trussthermo/voxel.py", line 161, in homogenize
+    out["kappa"], out["res_kappa"] = _solve_homog(conn, nnode, Kt * h, 1, aff, V, tol)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/rchevva/trussthermo/scripts/../trussthermo/voxel.py", line 123, in _solve_homog
+    import pyamg
+ModuleNotFoundError: No module named 'pyamg'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/work/rchevva/trussthermo/scripts/voxel_check.py", line 137, in <module>
+    main()
+  File "/work/rchevva/trussthermo/scripts/voxel_check.py", line 127, in main
+    for c, row in enumerate(pool.imap_unordered(_job, jobs)):
+  File "/work/rchevva/envs/truss/lib/python3.11/multiprocessing/pool.py", line 873, in next
+    raise value
+ModuleNotFoundError: No module named 'pyamg'

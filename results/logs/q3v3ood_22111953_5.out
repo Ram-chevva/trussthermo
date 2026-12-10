@@ -1,0 +1,25 @@
+ETH structures conducting in all three axes: 965685 of 965685
+start latents: 964450 (exactly reconstructed 964450 of 965685)
+target_inside: kappa_33/rho = 0.240, E_3/kappa_33 = 0.324
+target_edge: kappa_33/rho = 0.379, E_3/kappa_33 = 0.818
+target_beyond_data: kappa_33/rho = 0.568, E_3/kappa_33 = 0.950
+target_beyond_bound: kappa_33/rho = 0.240, E_3/kappa_33 = 1.300
+
+=== objective target_beyond_bound: ETH dataset max -0.038  top 1% -0.239  median -2.072  | standard lattices SC -0.112  BCC -10.417  octet -1.091  diamond -4.331
+random            best -0.056 ± 0.013 | top-20 median -0.115 | valid 0.99 | unique top-20 20 | > dataset max 0.0 | surrogate overestimate (median) -0.070 | tensor-bound ratio max 1.0000 | 55s
+                  invalid proposals: disconnected 0.9%, not_3d_spanning 0.1% | interpenetrating designs in top-20: 0.0
+                  hit within 5% in both: 0/10 seeds | best design kappa_33/rho 0.282 (target 0.240), E_3/kappa_33 0.954 (target 1.300) | max E_3/kappa_33 seen 1.0000
+cmaes             best -0.034 ± 0.000 | top-20 median -0.034 | valid 0.91 | unique top-20 20 | > dataset max 20.0 | surrogate overestimate (median) -3014.761 | tensor-bound ratio max 1.0000 | 98s
+                  invalid proposals: disconnected 9.4%, not_3d_spanning 0.0% | interpenetrating designs in top-20: 0.0
+                  hit within 5% in both: 0/10 seeds | best design kappa_33/rho 0.274 (target 0.240), E_3/kappa_33 1.000 (target 1.300) | max E_3/kappa_33 seen 1.0000
+policy_exact      best -0.035 ± 0.001 | top-20 median -0.036 | valid 0.94 | unique top-20 20 | > dataset max 15.8 | surrogate overestimate (median) -0.175 | tensor-bound ratio max 1.0000 | 147s
+                  invalid proposals: disconnected 5.8%, not_3d_spanning 0.1% | interpenetrating designs in top-20: 0.0
+                  hit within 5% in both: 0/10 seeds | best design kappa_33/rho 0.274 (target 0.240), E_3/kappa_33 0.999 (target 1.300) | max E_3/kappa_33 seen 1.0000
+policy_surrogate  best -0.044 ± 0.017 | top-20 median -0.078 | valid 0.87 | unique top-20 20 | > dataset max 3.5 | surrogate overestimate (median) +0.036 | tensor-bound ratio max 1.0000 | 199s
+                  invalid proposals: disconnected 12.6%, not_3d_spanning 0.3% | interpenetrating designs in top-20: 0.0
+                  hit within 5% in both: 0/10 seeds | best design kappa_33/rho 0.272 (target 0.240), E_3/kappa_33 0.994 (target 1.300) | max E_3/kappa_33 seen 1.0000
+gradient          best -0.045 ± 0.009 | top-20 median -0.087 | valid 0.82 | unique top-20 20 | > dataset max 0.5 | surrogate overestimate (median) +0.080 | tensor-bound ratio max 1.0000 | 469s
+                  invalid proposals: disconnected 13.5%, not_3d_spanning 4.6% | interpenetrating designs in top-20: 0.0
+                  hit within 5% in both: 0/10 seeds | best design kappa_33/rho 0.283 (target 0.240), E_3/kappa_33 0.976 (target 1.300) | max E_3/kappa_33 seen 1.0000
+
+saved -> /work/rchevva/truss_runs/steer_v3/target_beyond_bound

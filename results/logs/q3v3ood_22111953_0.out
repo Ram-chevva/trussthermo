@@ -1,0 +1,20 @@
+ETH structures conducting in all three axes: 965685 of 965685
+start latents: 964450 (exactly reconstructed 964450 of 965685)
+target_inside: kappa_33/rho = 0.240, E_3/kappa_33 = 0.324
+target_edge: kappa_33/rho = 0.379, E_3/kappa_33 = 0.818
+target_beyond_data: kappa_33/rho = 0.568, E_3/kappa_33 = 0.950
+target_beyond_bound: kappa_33/rho = 0.240, E_3/kappa_33 = 1.300
+
+=== objective shear_efficiency: ETH dataset max -0.101  top 1% -0.639  median -1.621  | standard lattices SC -3.173  BCC -0.393  octet -0.677  diamond -1.541
+random            best -0.179 ± 0.077 | top-20 median -0.388 | valid 0.99 | unique top-20 20 | > dataset max 0.1 | surrogate overestimate (median) -0.247 | tensor-bound ratio max 0.9854 | 54s
+                  invalid proposals: disconnected 0.9%, not_3d_spanning 0.1% | interpenetrating designs in top-20: 0.0
+cmaes             best -0.006 ± 0.008 | top-20 median -0.027 | valid 0.91 | unique top-20 20 | > dataset max 20.0 | surrogate overestimate (median) +0.697 | tensor-bound ratio max 1.0000 | 100s
+                  invalid proposals: disconnected 8.8%, not_3d_spanning 0.3% | interpenetrating designs in top-20: 0.0
+policy_exact      best -0.000 ± 0.000 | top-20 median -0.000 | valid 0.96 | unique top-20 20 | > dataset max 20.0 | surrogate overestimate (median) -0.234 | tensor-bound ratio max 1.0000 | 145s
+                  invalid proposals: disconnected 4.2%, not_3d_spanning 0.2% | interpenetrating designs in top-20: 0.0
+policy_surrogate  best -0.034 ± 0.057 | top-20 median -0.075 | valid 0.98 | unique top-20 20 | > dataset max 12.6 | surrogate overestimate (median) +0.225 | tensor-bound ratio max 1.0000 | 196s
+                  invalid proposals: disconnected 2.0%, not_3d_spanning 0.1% | interpenetrating designs in top-20: 0.0
+gradient          best -0.000 ± 0.000 | top-20 median -0.002 | valid 0.94 | unique top-20 20 | > dataset max 20.0 | surrogate overestimate (median) +0.591 | tensor-bound ratio max 1.0000 | 471s
+                  invalid proposals: disconnected 5.5%, not_3d_spanning 0.1% | interpenetrating designs in top-20: 0.0
+
+saved -> /work/rchevva/truss_runs/steer_v3/shear_efficiency

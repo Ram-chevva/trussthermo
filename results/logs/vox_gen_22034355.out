@@ -1,0 +1,130 @@
+structures 14 x densities [0.05, 0.15, 0.3] = 18 solves, workers 8
+  10/18 done  2889s
+  18/18 done  5615s
+saved 18 rows -> /work/rchevva/truss_runs/voxel_violators_hires.npz
+
+ratios voxel / strut model (same strut radius), percentiles 5/50/95
+rho=0.05: structures 1  voxels/diameter ~16.9  solid fraction voxel/nominal [0.878 0.878 0.878]
+   kappa_ii [1.016 1.023 1.028]   E_i [0.998 0.998 1.007]   shear C44-66 [1.166 1.202 1.234]
+   bound tr(kappa)/k >= C_iijj/E (sharp network): violations 1/1   min tr(kappa)/C_iijj 0.9796
+   GT continuum form (factor 1/(1-nu)): violations 0/1
+   decoupling E/kappa: Spearman voxel vs strut models nan   max solver residual 1.0e-09   median time 5615s
+rho=0.15: structures 3  voxels/diameter ~19.6  solid fraction voxel/nominal [0.798 0.807 0.83 ]
+   kappa_ii [1.075 1.101 1.133]   E_i [1.056 1.1   1.18 ]   shear C44-66 [1.28  1.466 1.725]
+   bound tr(kappa)/k >= C_iijj/E (sharp network): violations 3/3   min tr(kappa)/C_iijj 0.9362
+   GT continuum form (factor 1/(1-nu)): violations 0/3
+   decoupling E/kappa: Spearman voxel vs strut models 0.500   max solver residual 9.9e-10   median time 2172s
+rho=0.3: structures 14  voxels/diameter ~18.0  solid fraction voxel/nominal [0.717 0.748 0.799]
+   kappa_ii [1.058 1.142 1.236]   E_i [1.093 1.237 1.541]   shear C44-66 [1.179 1.74  2.531]
+   bound tr(kappa)/k >= C_iijj/E (sharp network): violations 13/14   min tr(kappa)/C_iijj 0.8813
+   GT continuum form (factor 1/(1-nu)): violations 0/14
+   decoupling E/kappa: Spearman voxel vs strut models 0.969   max solver residual 1.0e-09   median time 1096s
+structures 1000 x densities [0.15] = 1000 solves, workers 28
+  10/1000 done  757s
+  20/1000 done  854s
+  30/1000 done  1267s
+  40/1000 done  1595s
+  50/1000 done  1768s
+  60/1000 done  2161s
+  70/1000 done  2389s
+  80/1000 done  2573s
+  90/1000 done  2990s
+  100/1000 done  3179s
+  110/1000 done  3601s
+  120/1000 done  3815s
+  130/1000 done  4030s
+  140/1000 done  4483s
+  150/1000 done  4662s
+  160/1000 done  4827s
+  170/1000 done  5259s
+  180/1000 done  5483s
+  190/1000 done  5709s
+  200/1000 done  6076s
+  210/1000 done  6331s
+  220/1000 done  6669s
+  230/1000 done  6959s
+  240/1000 done  7214s
+  250/1000 done  7457s
+  260/1000 done  7714s
+  270/1000 done  8006s
+  280/1000 done  8334s
+  290/1000 done  8620s
+  300/1000 done  9033s
+  310/1000 done  9151s
+  320/1000 done  9555s
+  330/1000 done  9764s
+  340/1000 done  10009s
+  350/1000 done  10389s
+  360/1000 done  10580s
+  370/1000 done  10954s
+  380/1000 done  11206s
+  390/1000 done  11369s
+  400/1000 done  11816s
+  410/1000 done  12033s
+  420/1000 done  12405s
+  430/1000 done  12628s
+  440/1000 done  12981s
+  450/1000 done  13260s
+  460/1000 done  13584s
+  470/1000 done  13841s
+  480/1000 done  14126s
+  490/1000 done  14357s
+  500/1000 done  14596s
+  510/1000 done  14925s
+  520/1000 done  15142s
+  530/1000 done  15483s
+  540/1000 done  15785s
+  550/1000 done  16018s
+  560/1000 done  16402s
+  570/1000 done  16698s
+  580/1000 done  16946s
+  590/1000 done  17215s
+  600/1000 done  17503s
+  610/1000 done  17830s
+  620/1000 done  18065s
+  630/1000 done  18406s
+  640/1000 done  18611s
+  650/1000 done  18910s
+  660/1000 done  19197s
+  670/1000 done  19488s
+  680/1000 done  19730s
+  690/1000 done  20062s
+  700/1000 done  20293s
+  710/1000 done  20607s
+  720/1000 done  20888s
+  730/1000 done  21130s
+  740/1000 done  21442s
+  750/1000 done  21632s
+  760/1000 done  22000s
+  770/1000 done  22298s
+  780/1000 done  22503s
+  790/1000 done  22850s
+  800/1000 done  23198s
+  810/1000 done  23337s
+  820/1000 done  23702s
+  830/1000 done  23978s
+  840/1000 done  24206s
+  850/1000 done  24662s
+  860/1000 done  24894s
+  870/1000 done  25130s
+  880/1000 done  25434s
+  890/1000 done  25711s
+  900/1000 done  25968s
+  910/1000 done  26247s
+  920/1000 done  26549s
+  930/1000 done  26838s
+  940/1000 done  27125s
+  950/1000 done  27406s
+  960/1000 done  27687s
+  970/1000 done  27927s
+  980/1000 done  28204s
+  990/1000 done  28506s
+  1000/1000 done  28808s
+saved 1000 rows -> /work/rchevva/truss_runs/voxel_gen1000.npz
+
+ratios voxel / strut model (same strut radius), percentiles 5/50/95
+rho=0.15: structures 1000  voxels/diameter ~9.3  solid fraction voxel/nominal [0.783 0.836 0.875]
+   kappa_ii [1.003 1.107 1.305]   E_i [1.064 1.272 2.314]   shear C44-66 [1.082 1.322 2.432]
+   bound tr(kappa)/k >= C_iijj/E (sharp network): violations 39/1000   min tr(kappa)/C_iijj 0.9163
+   GT continuum form (factor 1/(1-nu)): violations 0/1000
+   decoupling E/kappa: Spearman voxel vs strut models 0.978   max solver residual 1.0e-09   median time 770s

@@ -1,0 +1,16 @@
+ETH structures conducting in all three axes: 965685 of 965685
+start latents: 964450 (exactly reconstructed 964450 of 965685)
+target_inside: kappa_33/rho = 0.240, E_3/kappa_33 = 0.324
+target_edge: kappa_33/rho = 0.379, E_3/kappa_33 = 0.818
+target_beyond_data: kappa_33/rho = 0.568, E_3/kappa_33 = 0.950
+target_beyond_bound: kappa_33/rho = 0.240, E_3/kappa_33 = 1.300
+
+=== objective target_edge: ETH dataset max -0.001  top 1% -0.164  median -2.295  | standard lattices SC -0.022  BCC -10.280  octet -0.986  diamond -4.211
+ppo_exact         best -0.000 ± 0.001 | top-20 median -0.003 | valid 0.98 | unique top-20 20 | > dataset max 12.9 | surrogate overestimate (median) -0.035 | tensor-bound ratio max 1.0000 | 58s
+                  invalid proposals: disconnected 1.6%, not_3d_spanning 0.1% | interpenetrating designs in top-20: 0.0
+                  hit within 5% in both: 10/10 seeds | best design kappa_33/rho 0.382 (target 0.379), E_3/kappa_33 0.815 (target 0.818) | max E_3/kappa_33 seen 1.0000
+ppo_surrogate     best -0.000 ± 0.001 | top-20 median -0.005 | valid 0.93 | unique top-20 20 | > dataset max 1.6 | surrogate overestimate (median) -0.003 | tensor-bound ratio max 1.0000 | 117s
+                  invalid proposals: disconnected 7.1%, not_3d_spanning 0.1% | interpenetrating designs in top-20: 0.0
+                  hit within 5% in both: 10/10 seeds | best design kappa_33/rho 0.383 (target 0.379), E_3/kappa_33 0.805 (target 0.818) | max E_3/kappa_33 seen 1.0000
+
+saved -> /work/rchevva/truss_runs/steer_v3_ppo/target_edge

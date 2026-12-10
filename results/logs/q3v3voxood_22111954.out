@@ -1,0 +1,70 @@
+
+shear_efficiency: top 20 unique designs, exact reward [ 0.  0. -0. -0. -0. -0. -0. -0. -0. -0. -0. -0. -0. -0. -0. -0. -0. -0.
+ -0. -0.]
+  by method: {'cmaes': 2, 'policy_exact': 18}
+  #1 (cmaes): 38 struts, 30 nodes, length-weighted orientation diag [0.203 0.226 0.571], fraction of length along yz diagonals 0.22
+  #2 (cmaes): 36 struts, 21 nodes, length-weighted orientation diag [0.356 0.492 0.152], fraction of length along yz diagonals 0.22
+  #3 (policy_exact): 30 struts, 22 nodes, length-weighted orientation diag [0.321 0.322 0.357], fraction of length along yz diagonals 0.17
+  #4 (policy_exact): 32 struts, 24 nodes, length-weighted orientation diag [0.314 0.367 0.318], fraction of length along yz diagonals 0.17
+  #5 (policy_exact): 50 struts, 34 nodes, length-weighted orientation diag [0.325 0.37  0.305], fraction of length along yz diagonals 0.19
+
+saved 20 designs -> /work/rchevva/truss_runs/steer_v3/designs_shear.npz
+
+cross_decoupled: top 20 unique designs, exact reward [4.147 4.09  4.054 4.041 4.034 4.03  4.019 4.019 4.01  4.01  4.008 4.005
+ 3.997 3.996 3.996 3.994 3.989 3.989 3.987 3.984]
+  by method: {'cmaes': 20}
+  #1 (cmaes): 72 struts, 28 nodes, length-weighted orientation diag [0.271 0.299 0.429], fraction of length along yz diagonals 0.06
+  #2 (cmaes): 82 struts, 52 nodes, length-weighted orientation diag [0.206 0.385 0.409], fraction of length along yz diagonals 0.02
+  #3 (cmaes): 60 struts, 37 nodes, length-weighted orientation diag [0.252 0.363 0.384], fraction of length along yz diagonals 0.00
+  #4 (cmaes): 58 struts, 32 nodes, length-weighted orientation diag [0.296 0.352 0.351], fraction of length along yz diagonals 0.03
+  #5 (cmaes): 82 struts, 36 nodes, length-weighted orientation diag [0.212 0.37  0.418], fraction of length along yz diagonals 0.11
+
+saved 20 designs -> /work/rchevva/truss_runs/steer_v3/designs_cross.npz
+44 voxel solves at n=128, workers 21
+
+design                              shear eff. strut -> voxel  cross decoupling strut -> voxel  bound strut / voxel
+std:SC                                  0.042 ->   0.063             1.00 ->     1.00      1.0000 /  1.1110
+std:BCC                                 0.675 ->   0.656             1.00 ->     1.00      1.0000 /  1.1094
+std:octet                               0.508 ->   0.524             1.00 ->     1.00      1.0000 /  1.1235
+std:diamond                             0.214 ->   0.309             1.00 ->     1.00      1.0000 /  1.1060
+shear_efficiency#0:cmaes                1.000 ->   0.903             0.40 ->     0.47      1.0000 /  0.9865
+shear_efficiency#1:cmaes                1.000 ->   0.925             0.12 ->     0.09      1.0000 /  1.0201
+shear_efficiency#2:policy_exact         1.000 ->   0.850             0.46 ->     0.51      1.0000 /  0.8497
+shear_efficiency#3:policy_exact         1.000 ->   0.843             0.48 ->     0.28      1.0000 /  0.8425
+shear_efficiency#4:policy_exact         1.000 ->   0.865             0.62 ->     0.71      1.0000 /  0.8648
+shear_efficiency#5:policy_exact         1.000 ->   0.876             0.42 ->     0.42      1.0000 /  0.8764
+shear_efficiency#6:policy_exact         1.000 ->   0.711             0.62 ->     0.97      1.0000 /  0.8840
+shear_efficiency#7:policy_exact         1.000 ->   0.720             0.39 ->     0.77      1.0000 /  0.8799
+shear_efficiency#8:policy_exact         1.000 ->   0.850             1.02 ->     0.98      1.0000 /  0.8505
+shear_efficiency#9:policy_exact         1.000 ->   0.811             0.81 ->     1.05      1.0000 /  0.8105
+shear_efficiency#10:policy_exact        1.000 ->   0.747             0.58 ->     0.83      1.0000 /  0.7470
+shear_efficiency#11:policy_exact        1.000 ->   0.864             0.59 ->     0.50      1.0000 /  0.8644
+shear_efficiency#12:policy_exact        1.000 ->   0.867             0.35 ->     0.37      1.0000 /  0.8666
+shear_efficiency#13:policy_exact        1.000 ->   0.756             0.57 ->     1.01      1.0000 /  0.8064
+shear_efficiency#14:policy_exact        1.000 ->   0.799             0.18 ->     0.30      1.0000 /  0.7992
+shear_efficiency#15:policy_exact        1.000 ->   0.823             0.66 ->     0.74      1.0000 /  0.8225
+shear_efficiency#16:policy_exact        1.000 ->   0.776             0.57 ->     0.88      1.0000 /  0.7759
+shear_efficiency#17:policy_exact        1.000 ->   0.597             0.55 ->     2.33      1.0000 /  0.5971
+shear_efficiency#18:policy_exact        1.000 ->   0.719             0.42 ->     0.74      1.0000 /  0.8880
+shear_efficiency#19:policy_exact        1.000 ->   0.878             0.49 ->     0.49      1.0000 /  0.8782
+cross_decoupled#0:cmaes                 0.011 ->   0.359            63.26 ->     1.75      1.0000 /  0.6823
+cross_decoupled#1:cmaes                 0.012 ->   0.019            59.75 ->    12.05      1.0000 /  0.9607
+cross_decoupled#2:cmaes                 0.013 ->   0.020            57.64 ->     2.42      1.0000 /  0.9889
+cross_decoupled#3:cmaes                 0.007 ->   0.009            56.87 ->    23.07      1.0000 /  0.9945
+cross_decoupled#4:cmaes                 0.004 ->   0.005            56.50 ->    19.36      1.0000 /  0.9775
+cross_decoupled#5:cmaes                 0.009 ->   0.017            56.28 ->     2.38      0.9147 /  0.9351
+cross_decoupled#6:cmaes                 0.011 ->   0.019            55.65 ->    28.69      1.0000 /  0.9797
+cross_decoupled#7:cmaes                 0.004 ->   0.015            55.62 ->    20.29      1.0000 /  0.9296
+cross_decoupled#8:cmaes                 0.005 ->   0.009            55.14 ->    21.43      1.0000 /  0.9520
+cross_decoupled#9:cmaes                 0.004 ->   0.010            55.13 ->    22.90      1.0000 /  0.8336
+cross_decoupled#10:cmaes                0.005 ->   0.012            55.01 ->    28.52      1.0000 /  0.9754
+cross_decoupled#11:cmaes                0.006 ->   0.284            54.88 ->    25.18      0.8668 /  0.8944
+cross_decoupled#12:cmaes                0.010 ->   0.029            54.45 ->     4.79      0.8144 /  0.4943
+cross_decoupled#13:cmaes                0.011 ->   0.019            54.39 ->    23.74      0.9579 /  0.9424
+cross_decoupled#14:cmaes                0.005 ->   0.008            54.36 ->    28.66      1.0000 /  0.9728
+cross_decoupled#15:cmaes                0.003 ->   0.005            54.27 ->     9.87      1.0000 /  0.9791
+cross_decoupled#16:cmaes                0.004 ->   0.007            53.99 ->    19.25      1.0000 /  0.9783
+cross_decoupled#17:cmaes                0.005 ->   0.013            53.98 ->    14.73      1.0000 /  0.9526
+cross_decoupled#18:cmaes                0.011 ->   0.021            53.88 ->     2.88      1.0000 /  0.9931
+cross_decoupled#19:cmaes                0.005 ->   0.008            53.71 ->    24.61      1.0000 /  0.9713
+saved -> /work/rchevva/truss_runs/steer_v3/voxel_designs.npz
