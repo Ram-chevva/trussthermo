@@ -98,15 +98,15 @@ def fig_q1_bound(fd, out):
 def fig_q1_3d(fd, out):
     R = [ratios(np.load(os.path.join(fd, "voxel", f))) for f in ("voxel_gen1000.npz", "voxel_eth1000.npz")]
     trb, trv, db, dv = [np.concatenate([r[i] for r in R]) for i in range(4)]
-    print(f"  Q1 solid: trace ratio > 1 in {(trv > 1).sum()} of {len(trv)} (max {trv.max():.3f}); "
+    print(f"  Q1 3D model: trace ratio > 1 in {(trv > 1).sum()} of {len(trv)} (max {trv.max():.3f}); "
           f"directional max {dv.max():.3f}")
     bins = np.linspace(0.0, 1.2, 49)
     fig, axs = plt.subplots(1, 2, figsize=(12, 5.4), sharey=True)
-    for ax, (s, v, title, xl) in zip(axs, [(trb, trv, "Trace form fails for 4%", "C$_{iijj}$/E$_s$  ÷  tr κ/k$_s$"),
-                                           (db, dv, "Directional form holds",
+    for ax, (s, v, title, xl) in zip(axs, [(trb, trv, "Summed x+y+z: 4% above 1", "C$_{iijj}$/E$_s$  ÷  tr κ/k$_s$"),
+                                           (db, dv, "Per direction: all below 1",
                                             "max$_a$ (E$_a$/E$_s$) ÷ (κ$_{aa}$/k$_s$)")]):
         ax.hist(s, bins=bins, color="0.65", label="strut model")
-        ax.hist(v, bins=bins, histtype="step", lw=3, color="#1f77b4", label="solid (voxel FE)")
+        ax.hist(v, bins=bins, histtype="step", lw=3, color="#1f77b4", label="3D model (voxel)")
         ax.axvline(1, color=RED, lw=2.5)
         ax.set_title(title); ax.set_xlabel(xl); ax.set_xlim(0, 1.22); ax.set_xticks([0.25, 0.5, 0.75, 1.0])
     axs[0].set_ylabel("structures"); axs[0].set_ylim(0, 185); axs[0].set_yticks([50, 100, 150])
@@ -213,7 +213,7 @@ def fig_q3_voxel(fd, out):
             ax.scatter(i - 0.18 + jx, s, s=70, facecolor="white", edgecolor=col, lw=2, zorder=3)
             ax.scatter(i + 0.18 + jx, v, s=70, color=col, zorder=3)
             ax.plot([i + 0.05, i + 0.31], [np.median(v)] * 2, color="k", lw=3, zorder=4)
-            print(f"  Q3 solid {key} {lab:18s} strut median {np.median(s):.3f}  solid median {np.median(v):.3f}")
+            print(f"  Q3 3D model {key} {lab:18s} strut median {np.median(s):.3f}  3D-model median {np.median(v):.3f}")
         ax.set_xticks(range(len(groups)))
         ax.set_xticklabels([g[0].replace(" 20", "\n(top 20)").replace(" (steered)", "") for g in groups])
         ax.set_xlim(-0.6, len(groups) - 0.4)
@@ -223,7 +223,7 @@ def fig_q3_voxel(fd, out):
     axs[1].set_ylabel("decoupling"); axs[1].set_title("Cross: drops in 3D, still ahead")
     h = [Line2D([], [], marker="o", ls="", mfc="white", mec="0.3", mew=2, ms=10),
          Line2D([], [], marker="o", ls="", color="0.3", ms=10), Line2D([], [], color="k", lw=3)]
-    fig.legend(h, ["strut model", "solid (voxel FE)", "solid median"], loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=3)
+    fig.legend(h, ["strut model", "3D model (voxel)", "3D-model median"], loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=3)
     fig.tight_layout()
     save(fig, out, "q3_voxel.png")
 

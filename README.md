@@ -9,9 +9,9 @@ asks how far apart the two can be pushed, direction by direction, in three steps
 
 | | Question | Result |
 |---|---|---|
-| **Q1** | Is there a limit? | In every direction, E/E<sub>s</sub> ≤ κ/k<sub>s</sub> (relative stiffness ≤ relative conductivity). Proved for struts that carry load by stretching; with bending included (rigid joints), 0 violations in 3.97M structure–density labels. In solid voxel models of 2,000 lattices the per-direction form held for all (max 0.98); the summed (trace) form exceeded 1 for 79 of them. |
+| **Q1** | Is there a limit? | In every direction, E/E<sub>s</sub> ≤ κ/k<sub>s</sub> (relative stiffness ≤ relative conductivity). Proved for struts that carry load by stretching; with bending included (rigid joints), 0 violations in 3.97M labelled cases (~2M lattices; ours at three densities). In full 3D (voxel) models of 2,000 lattices the per-direction form held for all (max 0.98); the summed (trace) form exceeded 1 for 79 of them. |
 | **Q2** | Can a model predict both? | A GNN on the strut graph reaches R² 0.9994 (κ) and 0.998 (stiffness, ρ = 0.15) on unseen topologies, 0.992 / 0.944 on the 10% most-decoupled topologies. MLPs on descriptors: 0.51 / 0.64. Training one model on both did not help. |
-| **Q3** | Can we design to the limit? | Searching the latent space of the pretrained Zheng et al. VAE, scored with the exact solvers (10 seeds × 10,000 evaluations per method), reaches the shear bound (1.00 vs 0.90 for the best of the 965k ETH structures) and 48× cross decoupling with CMA-ES (ETH best 20.5×). As solid voxel models, the top 20 keep a median of 0.83 (shear) and 20× (cross) vs 0.71 and 3.2× for the best ETH structures. Learned (surrogate) rewards are gamed: PPO reaches 38× with the exact reward and 19× with the surrogate. |
+| **Q3** | Can we design to the limit? | Searching the latent space of the pretrained Zheng et al. VAE, scored with the exact solvers (10 seeds × 10,000 evaluations per method), reaches the shear bound (1.00 vs 0.90 for the best of the 965k ETH structures) and 48× cross decoupling with CMA-ES (ETH best 20.5×). In the full 3D (voxel) model, the top 20 keep a median of 0.83 (shear) and 20× (cross) vs 0.71 and 3.2× for the best ETH structures. Learned (surrogate) rewards are gamed: PPO reaches 38× with the exact reward and 19× with the surrogate. |
 
 Numbers above are from the result files in `results/` and the run logs; `scripts/make_figures.py` prints the Q1 and
 Q3 ones as it redraws the figures.
@@ -23,7 +23,7 @@ trussthermo/          the package: solvers, bound, topology checks, generator po
   geometry.py           octant graph (Zheng et al. encoding) -> periodic cell [-1,1]^3, strut area for a density
   thermal.py            resistor-network conductivity tensor (exact) and affine bound
   stiffness.py          rigid-jointed Timoshenko frame homogenization (6x6 stiffness)
-  voxel.py              voxel finite elements of the solid lattice (the 3D check)
+  voxel.py              voxel finite elements of the full lattice shape (the 3D check)
   bounds.py             the stiffness-conductivity tensor bound
   topology.py           3D-spanning / interpenetration checks
   generate.py           port of the Zheng et al. dataset generator
@@ -65,7 +65,7 @@ for t in thermal stiffness topology voxel; do python -W error tests/test_$t.py; 
 - **VAE weights**: `vae_weights/`, from the Zheng et al. repository (MIT licence); `vae_weights/SOURCE.txt` and
   `trussthermo/zheng_vae.py` say which files and commit.
 
-All properties are normalized by the solid's: κ/k<sub>s</sub>, E/E<sub>s</sub>. Struts are solid circular cylinders
+All properties are normalized by those of the bulk material: κ/k<sub>s</sub>, E/E<sub>s</sub>. Struts are solid circular cylinders
 of one radius per structure, chosen so that the strut volume is a fraction ρ of the cell (node overlap ignored).
 
 ## Reproduce
@@ -89,7 +89,7 @@ python scripts/analyze_q1.py --kappa data/gen1M/kappa.npz --stiff data/gen1M/sti
 python scripts/check_tensor_bound.py --data data/gen1M --rhos 0.05 0.15 0.30
 ```
 
-**Solid (voxel FE) checks** (`slurm/voxel*.sbatch`)
+**Full 3D (voxel FE) checks** (`slurm/voxel*.sbatch`)
 
 ```bash
 python scripts/voxel_check.py --data data/gen1M --out runs/voxel_check.npz                 # 60 structures x 3 densities
@@ -97,7 +97,7 @@ python scripts/voxel_check.py --data data/gen1M --rerun runs/voxel_check.npz --o
   --out runs/voxel_violators_hires.npz                                                      # violators on a finer grid
 python scripts/voxel_check.py --data data/gen1M --n-random 1000 --n-decoupled 0 --rhos 0.15 --seed 1 \
   --out runs/voxel_gen1000.npz
-python scripts/fit_fidelity.py --runs runs/voxel_check.npz                                  # strut -> solid correction
+python scripts/fit_fidelity.py --runs runs/voxel_check.npz                                  # strut -> 3D-model correction
 python scripts/indep_check.py --data data/gen1M --n-struct 10 --res 96                      # independent FE (scikit-fem)
 ```
 
@@ -171,3 +171,7 @@ modeling", Nat. Commun. 14, 7563 (2023), [github.com/li-zhengz/UnifyingTrussDesi
 ## License
 
 MIT, see `LICENSE`. Files from Zheng et al. keep their MIT licence and copyright notice.
+
+## Documents
+
+`docs/proposal.pdf` (project proposal), `docs/slides.pptx` (final presentation) and `docs/report.pdf` (final report).
